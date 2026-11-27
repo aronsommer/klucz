@@ -33,14 +33,25 @@
       }
       /* the bar: where to go on top (chapters | words, grammar), what to do with the text below
          (read aloud and its language, share | theme, fullscreen, language, translation); the column
-         spans fill both rows */
+         spans fill both rows. The cards show players and book on top, the card switcher below. */
+      .cards [data-mode="read"],
+      html:not(.cards) [data-mode="cards"] {
+        display: none !important;
+      }
       .switcher {
         grid-column: span 5;
       }
       #to-words,
+      #players,
       #voice,
       #translate {
         grid-column: span 2;
+      }
+      #deck {
+        grid-column: span 5;
+      }
+      .bar-inner:has(#fullscreen[hidden]) #deck {
+        grid-column: span 6;
       }
       /* read aloud: the speaker as wide as one column like the other buttons, then the language
          read, shown alone, as a field that toggles it; without a translation the speaker fills it */
@@ -71,14 +82,16 @@
       #say[aria-pressed="true"] > :first-child {
         display: none;
       }
-      /* the translation switch: two halves, Polish and the chosen language; the one shown is filled,
+      /* the translation and the players switch: two halves; the one chosen is filled,
          2px in from the edge, its corners 8px - 2px so they follow the button's */
-      #translate {
+      #translate,
+      #players {
         padding: 2px;
         gap: 0;
         cursor: default;
       }
-      #translate button {
+      #translate button,
+      #players button {
         flex: 1;
         align-self: stretch;
         border: 0;
@@ -91,7 +104,8 @@
           background-color 0.15s,
           color 0.15s;
       }
-      #translate [aria-pressed="true"] {
+      #translate [aria-pressed="true"],
+      #players [aria-pressed="true"] {
         background: var(--text);
         color: var(--tonal);
         cursor: default;
@@ -104,7 +118,8 @@
         .switcher {
           grid-column: span 4;
         }
-        #grammar {
+        #grammar,
+        #to-book {
           grid-column: span 2;
         }
       }
@@ -289,6 +304,21 @@
         letter-spacing: -0.3px;
         margin: 0 0 4px;
       }
+      /* the bar's columns: the cards button spans the last three */
+      .words-head {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .words-head h2 {
+        grid-column: span 5;
+        margin: 0;
+      }
+      #to-cards {
+        grid-column: span 3;
+      }
       section .hint {
         color: var(--text-2);
         margin: 0 0 16px;
@@ -356,6 +386,88 @@
         display: none;
       }
 
+      /* the cards: the screen under the bar in two halves, the meaning above the Polish word;
+         for two players the upper half faces the one across the table */
+      .cards body {
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .cards .bar-inner::after {
+        display: none;
+      }
+      #cards {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: repeat(2, minmax(0, 1fr)); /* two equal halves, whatever they hold */
+        gap: 16px;
+        padding: 16px max(16px, env(safe-area-inset-right, 0px))
+          calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+        touch-action: none; /* the swipes are ours */
+        user-select: none;
+        /* a card sliding out adds no scrollbar; hidden where clip is unknown (Safari before iOS 16) */
+        overflow: hidden;
+        overflow: clip;
+      }
+      .card {
+        width: 100%;
+        max-width: 680px;
+        justify-self: center;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 16px;
+        text-align: center;
+        overflow-wrap: anywhere;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      .duo #top {
+        transform: rotate(180deg);
+      }
+      html:not(.duo) #bottom {
+        cursor: pointer;
+      }
+      /* the parts the pop-up has, built by polish() for both; here centered and stacked, the part of speech
+         below the word; the meaning and the Polish word close in size, as in the pop-up */
+      .card p {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.35;
+        text-wrap: balance;
+      }
+      .card b {
+        font-family: var(--read);
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      .card i {
+        font-style: normal;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-2);
+      }
+      .card .grammar {
+        color: var(--text-2);
+        font-size: 15px;
+      }
+      .card .say .icon {
+        font-size: 32px;
+      }
+      /* one line each, never broken */
+      .card .reveal {
+        color: var(--text-2);
+        white-space: nowrap;
+      }
+
       @media (max-width: 480px) {
         article {
           font-size: 18px;
@@ -382,7 +494,8 @@
         body::before,
         .bar,
         .pop,
-        .top-line {
+        .top-line,
+        #to-cards {
           display: none !important;
         }
         main {
@@ -427,24 +540,45 @@
             <span class="icon" aria-hidden="true">chevron_right</span>
           </button>
         </div>
-        <button class="tool" id="to-words" data-tip="to_words">
+        <button class="tool" id="to-words" data-tip="to_words" data-mode="read">
           <span class="icon" aria-hidden="true">arrow_downward</span><span data-t="words"></span>
         </button>
-        <a class="tool" id="grammar" href="grammar.html" data-tip="open_grammar">
+        <div class="tool" id="players" role="group" data-mode="cards">
+          <button id="solo" data-tip="solo" aria-pressed="true">
+            <span class="icon" aria-hidden="true">person</span>
+          </button>
+          <button id="duo" data-tip="duo" aria-pressed="false">
+            <span class="icon" aria-hidden="true">group</span>
+          </button>
+        </div>
+        <a class="tool" id="grammar" href="grammar.html" data-tip="open_grammar" data-mode="read">
           <span class="icon" aria-hidden="true">school</span
           ><span class="label" data-t="grammar"></span>
         </a>
-        <div class="tool" id="voice" role="group">
+        <button class="tool" id="to-book" data-tip="back" data-mode="cards">
+          <span class="icon" aria-hidden="true">menu_book</span
+          ><span class="label" data-t="book"></span>
+        </button>
+        <div class="tool" id="voice" role="group" data-mode="read">
           <button id="read"></button>
           <button id="say" data-tip="say_translation">
             <span>PL</span><span data-t="lang_code"></span>
           </button>
         </div>
-        <div class="share">
+        <div class="share" data-mode="read">
           <button class="tool" id="share" data-tip="share" aria-expanded="false">
             <span class="icon" aria-hidden="true">ios_share</span>
           </button>
           <div class="share-menu" id="share-menu" hidden></div>
+        </div>
+        <div class="switcher" id="deck" data-mode="cards">
+          <button class="arrow" id="card-prev" data-tip="prev_card">
+            <span class="icon" aria-hidden="true">chevron_left</span>
+          </button>
+          <select id="card" data-tip="choose_card"></select>
+          <button class="arrow" id="card-next" data-tip="next_card">
+            <span class="icon" aria-hidden="true">chevron_right</span>
+          </button>
         </div>
         <button class="tool" id="theme">
           <span class="icon" aria-hidden="true">dark_mode</span>
@@ -459,7 +593,7 @@
             <option value="en">English</option>
           </select>
         </label>
-        <div class="tool" id="translate" role="group">
+        <div class="tool" id="translate" role="group" data-mode="read">
           <button id="show-pl" data-tip="read_polish">PL</button>
           <button id="show-tr" data-tip="read_translation" data-t="lang_code"></button>
         </div>
@@ -467,12 +601,17 @@
       <div class="toast" id="toast" hidden role="status"></div>
     </header>
 
-    <main>
+    <main data-mode="read">
       <div class="column">
         <p class="top-line" data-t="tap_hint"></p>
         <article id="text"></article>
         <section>
-          <h2 id="words-title"></h2>
+          <div class="words-head">
+            <h2 id="words-title"></h2>
+            <button class="tool" id="to-cards" data-tip="to_cards">
+              <span class="icon" aria-hidden="true">cards_stack</span><span data-t="cards"></span>
+            </button>
+          </div>
           <p class="hint" data-t="words_hint"></p>
           <dl class="words" id="words"></dl>
         </section>
@@ -484,6 +623,10 @@
       </div>
     </main>
     <div id="book" class="column"></div>
+    <div id="cards" data-mode="cards">
+      <div class="card" id="top"></div>
+      <div class="card" id="bottom"></div>
+    </div>
 
     <div class="pop" id="pop" hidden role="dialog"></div>
 
@@ -519,7 +662,10 @@
         const name = (i) => CH[i].title.replace(/^Rozdział \d+\.\s*/, "");
         let ch = 0,
           active = null,
-          reading = null; // the utterance being read aloud
+          reading = null, // the utterance being read aloud
+          cards = false, // the cards shown instead of the text
+          card = 0, // the index of the card in the chapter's new words
+          covered = true; // alone, the Polish word is hidden until a tap
 
         CH.forEach((_, i) => $("chapter").append(new Option(i + 1 + ". " + name(i), i)));
 
@@ -586,16 +732,33 @@
           }
           return f;
         }
+        // word id's entry in the page's language: [Polish word, part of speech, grammar, meaning]; the word
+        // list, the pop-up and the cards all show it
+        const entry = (id) => [W[id][0], ...W[id][1][lang]];
+        // the Polish side of an entry, for the pop-up and the cards, so both show the same: the word, its
+        // part of speech and its grammar; the pop-up runs them on, a card stacks them (its CSS)
+        function polish(e, [word, pos, grammar]) {
+          e.append(el("b", "", word));
+          if (pos) e.append(el("i", "", pos));
+          if (grammar) e.append(el("div", "grammar", grammar));
+        }
+        // the speaker button saying text in Polish, for the pop-up and the cards; none without a voice
+        function sayButton(text) {
+          if (!window.speechSynthesis) return [];
+          const say = el("button", "say");
+          say.title = say.ariaLabel = t("pronounce");
+          say.append(icon("volume_up"));
+          say.onclick = () => {
+            read(null);
+            speak(text);
+          };
+          return [say];
+        }
         // chapter i's new words, for a .words list
         function words(i) {
           const f = document.createDocumentFragment();
           for (const [id, form, d] of CH[i].words) {
-            const [
-              word,
-              {
-                [lang]: [pos, grammar, meaning],
-              },
-            ] = W[id];
+            const [word, pos, grammar, meaning] = entry(id);
             const dt = el("dt", "", word);
             if (pos) dt.append(el("i", "", pos));
             if (grammar) dt.append(el("small", "", grammar));
@@ -608,13 +771,17 @@
           }
           return f;
         }
-        const wordsTitle = (i) => t("new_words") + " · " + CH[i].words.length;
+        // a no-break space keeps "· 317" together
+        const wordsTitle = (i) => t("new_words") + " · " + CH[i].words.length;
         const pageTitle = () => "Klucz - " + (ch + 1) + ". " + name(ch);
 
         function render() {
           $("text").replaceChildren(text(ch));
           $("words-title").textContent = wordsTitle(ch);
           $("words").replaceChildren(words(ch));
+          // a chapter without new words has no cards
+          $("to-cards").hidden = !CH[ch].words.length;
+          if (cards) CH[ch].words.length ? showCard() : showCards(false);
 
           $("chapter").value = ch;
           $("prev").disabled = ch === 0;
@@ -631,6 +798,8 @@
           if (i < 0 || i >= CH.length) return;
           if (i !== ch) {
             ch = i;
+            card = 0;
+            covered = true;
             closePop();
             closeShare();
             if (reading) read(null);
@@ -660,7 +829,9 @@
           );
         }
         const hash = (p) => "#" + (ch + 1) + (p ? "/" + p : "");
+        // not while the cards hide the text, which has no position then
         function save() {
+          if (cards) return;
           const p = position();
           try {
             history.replaceState(null, "", hash(p));
@@ -684,12 +855,7 @@
           closeShare();
           active = w;
           w.classList.add("active");
-          const [
-            word,
-            {
-              [lang]: [pos, grammar, meaning],
-            },
-          ] = W[w.dataset.i];
+          const e = entry(w.dataset.i);
           const pop = $("pop");
           pop.textContent = "";
           pop.ariaLabel = t("translation");
@@ -704,20 +870,8 @@
             if (F[lang][w.dataset.f]) form.append(" · " + F[lang][w.dataset.f]);
             pop.append(form);
           }
-          pop.append(el("b", "", word));
-          if (pos) pop.append(el("i", "", pos));
-          if (grammar) pop.append(el("div", "grammar", grammar));
-          pop.append(el("p", "", meaning));
-          if (window.speechSynthesis) {
-            const say = el("button", "say");
-            say.title = say.ariaLabel = t("pronounce");
-            say.append(icon("volume_up"));
-            say.onclick = () => {
-              read(null);
-              speak(w.textContent);
-            };
-            pop.append(say);
-          }
+          polish(pop, e);
+          pop.append(el("p", "", e[3]), ...sayButton(w.textContent));
           pop.hidden = false;
           if (matchMedia("(min-width: 641px)").matches) {
             const r = w.getBoundingClientRect();
@@ -830,11 +984,13 @@
           ];
         });
 
-        $("to-words").onclick = () => {
+        // the word list under the bar
+        const toWords = (behavior) => {
           const top =
             $("words-title").getBoundingClientRect().top + window.scrollY - barBottom() - 24;
-          window.scrollTo({ top, behavior: "smooth" });
+          window.scrollTo({ top, behavior });
         };
+        $("to-words").onclick = () => toWords("smooth");
         // every chapter with its words, each starting on a new page; built only while printing
         function printBook() {
           $("book").replaceChildren(
@@ -896,6 +1052,155 @@
           render();
           scrollToParagraph(p);
         });
+
+        // the cards: the chapter's new words, the entry of the word list split in two, the meaning on top
+        // and the Polish word below; alone that is covered until a tap, for two it is always shown
+        let duo = false,
+          lock = null; // the wake lock: the screen stays on, a phone may lie on the table
+        async function wake(on) {
+          try {
+            if (!on) return await lock?.release();
+            if (!lock || lock.released) lock = await navigator.wakeLock.request("screen");
+            if (!cards) lock.release(); // closed while it was asked for
+          } catch {}
+        }
+        document.addEventListener(
+          "visibilitychange",
+          () => cards && !document.hidden && wake(true),
+        );
+        function showCard() {
+          const list = CH[ch].words,
+            e = entry(list[card][0]);
+          $("top").replaceChildren(el("p", "", e[3]));
+          const number = (i) => i + 1 + " / " + list.length,
+            select = $("card");
+          if (select.length !== list.length)
+            select.replaceChildren(...list.map((_, i) => new Option(number(i), i)));
+          select.value = card;
+          $("card-prev").disabled = card === 0;
+          $("card-next").disabled = card === list.length - 1;
+          const bottom = $("bottom");
+          // the hint: how to uncover, how to turn; with a mouse the keys, on a touch screen the gestures
+          if (!duo && covered)
+            return bottom.replaceChildren(
+              ...(matchMedia("(pointer: fine)").matches
+                ? ["reveal_keys", "next_keys"]
+                : ["reveal", "swipe"]
+              ).map((key) => el("span", "reveal", t(key))),
+            );
+          bottom.replaceChildren();
+          polish(bottom, e);
+          bottom.append(...sayButton(e[0]));
+        }
+        function turn(i) {
+          if (i < 0 || i >= CH[ch].words.length) return;
+          card = i;
+          covered = true;
+          showCard();
+        }
+        function showCards(on) {
+          if (on) {
+            closePop();
+            closeShare();
+            if (reading) read(null);
+          }
+          cards = on;
+          document.documentElement.classList.toggle("cards", on);
+          wake(on);
+          if (on) return turn(0);
+          toWords(); // back where the words button leads, at once
+          save();
+        }
+        $("to-cards").onclick = () => showCards(true);
+        $("to-book").onclick = () => showCards(false);
+        $("card-prev").onclick = () => move(-1);
+        $("card-next").onclick = () => move(1);
+        $("card").onchange = (e) => {
+          turn(+e.target.value);
+          e.target.blur();
+        };
+        // alone, uncover the Polish word
+        const uncover = () => {
+          if (duo || !covered) return;
+          covered = false;
+          showCard();
+        };
+        const players = (two) => {
+          duo = two;
+          document.documentElement.classList.toggle("duo", two);
+          $("solo").ariaPressed = !two;
+          $("duo").ariaPressed = two;
+          turn(card);
+        };
+        $("solo").onclick = () => players(false);
+        $("duo").onclick = () => players(true);
+        // step to the next (1) or previous (-1) card: both halves slide out of the screen, the way the finger
+        // pushed them (dx, where they are now) or else to the left for the next, and the new card slides in
+        // from the other side; with no step, or past the first or last card, they slide back. Steps during
+        // a slide are dropped.
+        const deck = $("cards"),
+          halves = [$("top"), $("bottom")],
+          slide = (dx) => halves.forEach((h) => (h.style.translate = dx ? dx + "px" : ""));
+        let moving = false;
+        async function move(step, dx = 0) {
+          if (moving) return;
+          moving = true;
+          slide(0);
+          const glide = (from, to) =>
+            Promise.all(
+              halves.map(
+                (h) =>
+                  h.animate(
+                    { translate: [from + "px", to + "px"] },
+                    { duration: 180, easing: "ease-out", fill: "forwards" },
+                  ).finished,
+              ),
+            );
+          try {
+            if (!step || card + step < 0 || card + step >= CH[ch].words.length) {
+              if (dx) await glide(dx, 0);
+            } else {
+              const out = (dx ? Math.sign(dx) : -step) * deck.clientWidth;
+              await glide(dx, out);
+              turn(card + step);
+              await glide(-out, 0);
+            }
+          } finally {
+            // whatever happened, the cards end in place and take the next step
+            halves.forEach((h) => h.getAnimations().forEach((a) => a.cancel()));
+            moving = false;
+          }
+        }
+        // a swipe to the left turns to the next card, to the right back; on the upside-down half the
+        // other way round, as its player sees it; any other tap on the cards uncovers the Polish word.
+        // The halves follow the finger; the speaker button is its own.
+        let swipe = null; // [x, y, on the upside-down half] where the finger went down
+        deck.addEventListener("pointerdown", (e) => {
+          // one finger or the main mouse button only
+          if (moving || !e.isPrimary || e.button || e.target.closest("button")) return;
+          swipe = [e.clientX, e.clientY, duo && !!e.target.closest("#top")];
+          deck.setPointerCapture(e.pointerId);
+        });
+        deck.addEventListener(
+          "pointermove",
+          (e) => swipe && e.isPrimary && slide(e.clientX - swipe[0]),
+        );
+        const release = (e) => {
+          if (!swipe || !e.isPrimary) return;
+          const [x, y, flipped] = swipe,
+            dx = e.clientX - x;
+          swipe = null;
+          if (e.type === "pointercancel") return slide(0); // its position is not the finger's
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(e.clientY - y))
+            move(dx < 0 !== flipped ? 1 : -1, dx);
+          else {
+            move(0, dx);
+            uncover();
+          }
+        };
+        deck.addEventListener("pointerup", release);
+        deck.addEventListener("pointercancel", release);
+
         $("prev").onclick = () => go(ch - 1);
         $("next").onclick = () => go(ch + 1);
         $("chapter").onchange = (e) => {
@@ -905,8 +1210,12 @@
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") closePop();
           if (e.target.closest("select")) return;
-          if (e.key === "ArrowLeft") go(ch - 1);
-          if (e.key === "ArrowRight") go(ch + 1);
+          if (cards && e.key === " " && !e.target.closest("button")) {
+            e.preventDefault();
+            uncover();
+          }
+          if (e.key === "ArrowLeft") cards ? move(-1) : go(ch - 1);
+          if (e.key === "ArrowRight") cards ? move(1) : go(ch + 1);
         });
         // a press does not focus a button, so Space keeps scrolling the page
         document.addEventListener("mousedown", (e) => {

@@ -53,3 +53,14 @@ topic	Thema {0}	Topic {0}
 print_topic	Thema drucken	Print the topic
 back	Zurück zum Buch	Back to the book
 book	Buch	Book
+cards	Lernkarten	Flashcards
+to_cards	Die neuen Wörter als Lernkarten	The new words as flashcards
+solo	Allein	Alone
+duo	Zu zweit	For two
+prev_card	Vorherige Karte	Previous card
+next_card	Nächste Karte	Next card
+reveal	Tippen zum Aufdecken	Tap to reveal
+swipe	Wischen für das nächste Wort	Swipe for the next word
+choose_card	Karte wählen	Choose a card
+reveal_keys	Klicken oder Leertaste zum Aufdecken	Click or press Space to reveal
+next_keys	← → für das nächste Wort	← → for the next word

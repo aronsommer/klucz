@@ -3,7 +3,7 @@
 KLUCZ.de.md, KLUCZ.en.md the book with a German or English glossary after each chapter
 text/NN.txt, klucz.txt plain text without markup, for copying or text-to-speech
 index.html             reading page (also the GitHub Pages start page) in German and English: tap a word, word
-                       lists, copy, and the translation from chapters/<lang>/NN.md where one exists
+                       lists and their cards, copy, and the translation from chapters/<lang>/NN.md where one exists
 grammar.html           every grammar sheet from grammar/NN.html (German) and grammar/en/NN.html (English) in the
                        reading page's look, the alphabet sheet playing the recordings in audio/
 
