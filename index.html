@@ -1183,7 +1183,8 @@ addEventListener("focusout", (e) => e.target.classList.remove("by-pointer"));
           active = null,
           reading = null, // the utterance being read aloud
           cards = false, // the cards shown instead of the text
-          card = 0, // the index of the card in the chapter's new words
+          shuffled = [], // the chapter's new words in the order of the cards, from deal()
+          card = 0, // the index of the card in shuffled
           covered = true; // alone, the Polish word is hidden until a tap
 
         CH.forEach((_, i) => $("chapter").append(new Option(i + 1 + ". " + name(i), i)));
@@ -1318,6 +1319,7 @@ addEventListener("focusout", (e) => e.target.classList.remove("by-pointer"));
           if (i !== ch) {
             ch = i;
             card = 0;
+            deal();
             covered = true;
             closePop();
             closeShare();
@@ -1587,17 +1589,24 @@ addEventListener("focusout", (e) => e.target.classList.remove("by-pointer"));
           "visibilitychange",
           () => cards && !document.hidden && wake(true),
         );
+        // the chapter's new words mixed anew (Fisher–Yates), each time the cards start at the first
+        function deal() {
+          shuffled = CH[ch].words.slice();
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+        }
         function showCard() {
-          const list = CH[ch].words,
-            e = entry(list[card][0]);
+          const e = entry(shuffled[card][0]);
           $("top").replaceChildren(el("p", "", e[3]));
-          const number = (i) => i + 1 + " / " + list.length,
+          const number = (i) => i + 1 + " / " + shuffled.length,
             select = $("card");
-          if (select.length !== list.length)
-            select.replaceChildren(...list.map((_, i) => new Option(number(i), i)));
+          if (select.length !== shuffled.length)
+            select.replaceChildren(...shuffled.map((_, i) => new Option(number(i), i)));
           select.value = card;
           $("card-prev").disabled = card === 0;
-          $("card-next").disabled = card === list.length - 1;
+          $("card-next").disabled = card === shuffled.length - 1;
           const bottom = $("bottom");
           // the hint: how to uncover, how to turn; with a mouse the keys, on a touch screen the gestures
           if (!duo && covered)
@@ -1612,7 +1621,7 @@ addEventListener("focusout", (e) => e.target.classList.remove("by-pointer"));
           bottom.append(...sayButton(e[0]));
         }
         function turn(i) {
-          if (i < 0 || i >= CH[ch].words.length) return;
+          if (i < 0 || i >= shuffled.length) return;
           card = i;
           covered = true;
           showCard();
@@ -1622,6 +1631,7 @@ addEventListener("focusout", (e) => e.target.classList.remove("by-pointer"));
             closePop();
             closeShare();
             if (reading) read(null);
+            deal();
           }
           cards = on;
           document.documentElement.classList.toggle("cards", on);
@@ -1676,7 +1686,7 @@ addEventListener("focusout", (e) => e.target.classList.remove("by-pointer"));
               ),
             );
           try {
-            if (!step || card + step < 0 || card + step >= CH[ch].words.length) {
+            if (!step || card + step < 0 || card + step >= shuffled.length) {
               if (dx) await glide(dx, 0);
             } else {
               const out = (dx ? Math.sign(dx) : -step) * deck.clientWidth;
