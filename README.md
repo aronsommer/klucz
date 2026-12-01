@@ -289,3 +289,9 @@ curl -s https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/mono/pl.txt.gz \
 - M. Brysbaert, B. New (2009): _Moving beyond Kučera and Francis._ Behavior Research Methods 41(4). (SUBTLEX: Untertitel-Frequenzen)
 - I. S. P. Nation (2006): _How large a vocabulary is needed for reading and listening?_ Canadian Modern Language Review 63(1).
 - Schriften: [Literata](https://fonts.google.com/specimen/Literata) und [Figtree](https://fonts.google.com/specimen/Figtree) (SIL Open Font License), [Material Symbols](https://fonts.google.com/icons) (Apache 2.0), lokal in `fonts/`.
+
+## Lizenz
+
+Copyright (C) 2026 Aron Sommer.
+
+Dieses Projekt steht unter der Lizenz [CC BY 4.0](LICENSE), ausgenommen Inhalte Dritter.
