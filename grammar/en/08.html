@@ -11,14 +11,17 @@
       .page > table:first-of-type :is(th, td):nth-child(2) {
         width: 150px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(3) {
-        width: 210px;
-      }
       .page > table:last-of-type :is(th, td):first-child {
         width: 130px;
       }
-      .box td:last-child {
-        white-space: nowrap;
+      td small {
+        display: block;
+        font-size: 13px;
+        color: #8c8c8c;
+      }
+      /* Box border and padding (19px) + 261px = 280px: examples start under "Person". */
+      .box td:first-child {
+        width: 261px;
       }
     </style>
   </head>
@@ -29,55 +32,55 @@
         Polish has seven cases: a noun changes its ending for its role in the sentence.
       </p>
 
-      <h2>1. Overview <span>· question, use, example</span></h2>
+      <h2>1. Overview <span>· question, examples with a person and a thing</span></h2>
       <table>
         <tr>
           <th>Case</th>
           <th>Question</th>
-          <th>When?</th>
-          <th>Example</th>
+          <th>Person</th>
+          <th>Thing</th>
         </tr>
         <tr>
-          <td>Mianownik</td>
+          <td>Mianownik<small>Nominative</small></td>
           <td><b>kto? co?</b></td>
-          <td>nominative: subject, after “to jest”</td>
           <td>To jest <b>Kasia</b>.</td>
+          <td>To jest <b>kawa</b>.</td>
         </tr>
         <tr>
-          <td>Dopełniacz</td>
+          <td>Dopełniacz<small>Genitive</small></td>
           <td><b>kogo? czego?</b></td>
-          <td>genitive: “no”, amounts, “of”</td>
-          <td>Nie mam <b>kawy</b>.</td>
+          <td>Nie ma <b>Kasi</b>.</td>
+          <td>Nie ma <b>kawy</b>.</td>
         </tr>
         <tr>
-          <td>Celownik</td>
+          <td>Celownik<small>Dative</small></td>
           <td><b>komu? czemu?</b></td>
-          <td>dative: to whom? give, help</td>
-          <td>Pomagam <b>bratu</b>.</td>
+          <td>Pomagam <b>Kasi</b>.</td>
+          <td>Dzięki <b>kawie</b> nie śpię.</td>
         </tr>
         <tr>
-          <td>Biernik</td>
+          <td>Biernik<small>Accusative</small></td>
           <td><b>kogo? co?</b></td>
-          <td>accusative: object</td>
+          <td>Lubię <b>Kasię</b>.</td>
           <td>Lubię <b>kawę</b>.</td>
         </tr>
         <tr>
-          <td>Narzędnik</td>
+          <td>Narzędnik<small>Instrumental</small></td>
           <td><b>kim? czym?</b></td>
-          <td>instrumental: with, job</td>
-          <td>Jestem <b>lekarzem</b>.</td>
+          <td>Jestem z <b>Kasią</b>.</td>
+          <td>Siedzę z <b>kawą</b>.</td>
         </tr>
         <tr>
-          <td>Miejscownik</td>
+          <td>Miejscownik<small>Locative</small></td>
           <td><b>o kim? o czym?</b></td>
-          <td>locative: only after prepositions</td>
-          <td>Jestem w <b>domu</b>.</td>
+          <td>Myślę o <b>Kasi</b>.</td>
+          <td>Myślę o <b>kawie</b>.</td>
         </tr>
         <tr>
-          <td>Wołacz</td>
+          <td>Wołacz<small>Vocative</small></td>
           <td>–</td>
-          <td>vocative: addressing</td>
-          <td>Cześć, <b>Kasiu</b>! · <b>Mamo</b>!</td>
+          <td>Cześć, <b>Kasiu</b>!</td>
+          <td>–</td>
         </tr>
       </table>
 
@@ -88,25 +91,25 @@
           <th>Prepositions</th>
         </tr>
         <tr>
-          <td>+ genitive</td>
+          <td>+ Dopełniacz</td>
           <td>
             <b>do</b> to · <b>z</b> from · <b>od</b> from, since · <b>bez</b> without ·
-            <b>dla</b> for · <b>u</b> at sb's
+            <b>dla</b> for · <b>u</b> at someone's
           </td>
         </tr>
         <tr>
-          <td>+ accusative</td>
+          <td>+ Biernik</td>
           <td><b>na</b> where to? · <b>przez</b> through · <b>za</b> for (dziękuję za …)</td>
         </tr>
         <tr>
-          <td>+ instrumental</td>
+          <td>+ Narzędnik</td>
           <td>
-            <b>z</b> with · where?: <b>przed</b> in front of · <b>za</b> behind · <b>nad</b> above ·
+            <b>z</b> with · <b>przed</b> in front of · <b>za</b> behind · <b>nad</b> above ·
             <b>pod</b> under · <b>między</b> between
           </td>
         </tr>
         <tr>
-          <td>+ locative</td>
+          <td>+ Miejscownik</td>
           <td>
             <b>w</b> in · <b>na</b> on, at · <b>o</b> about · <b>przy</b> by, next to ·
             <b>po</b> after (time)
@@ -118,16 +121,28 @@
         <h3>Remember: same preposition, different case</h3>
         <table>
           <tr>
-            <td><b>z</b> + genitive = from · <b>z</b> + instrumental = with</td>
-            <td>Jestem z Polski. · Idę z Kasią.</td>
+            <td><b>z</b> + Dopełniacz = from</td>
+            <td>Jestem z Polski.</td>
           </tr>
           <tr>
-            <td><b>na</b> + locative = where? · <b>na</b> + accusative = where to?</td>
-            <td>Jestem na poczcie. · Idę na pocztę.</td>
+            <td><b>z</b> + Narzędnik = with</td>
+            <td>Idę z Kasią.</td>
           </tr>
           <tr>
-            <td><b>w</b> + locative = where? · where to? mostly <b>do</b> + genitive</td>
-            <td>Jestem w domu. · Idę do domu.</td>
+            <td><b>na</b> + Miejscownik = where?</td>
+            <td>Jestem na poczcie.</td>
+          </tr>
+          <tr>
+            <td><b>na</b> + Biernik = where to?</td>
+            <td>Idę na pocztę.</td>
+          </tr>
+          <tr>
+            <td><b>za</b> + Biernik = for</td>
+            <td>Dziękuję za prezent.</td>
+          </tr>
+          <tr>
+            <td><b>za</b> + Narzędnik = behind</td>
+            <td>Stoję za Kasią.</td>
           </tr>
         </table>
       </div>

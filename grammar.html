@@ -3408,10 +3408,10 @@ b {
         display: grid;
         grid-template-columns: 170px 1fr;
       }
-      .page > table:not(.forms) :is(th, td):first-child {
+      :scope > table:not(.forms) :is(th, td):first-child {
         width: 230px;
       }
-      .page > table:not(.forms) :is(th, td):nth-child(2) {
+      :scope > table:not(.forms) :is(th, td):nth-child(2) {
         width: 210px;
       }
       .forms {
@@ -3565,10 +3565,10 @@ b {
         display: grid;
         grid-template-columns: 170px 1fr;
       }
-      .page > table:not(.forms) :is(th, td):first-child {
+      :scope > table:not(.forms) :is(th, td):first-child {
         width: 230px;
       }
-      .page > table:not(.forms) :is(th, td):nth-child(2) {
+      :scope > table:not(.forms) :is(th, td):nth-child(2) {
         width: 210px;
       }
       .forms {
@@ -4012,20 +4012,23 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="8"][data-lang="de"]) {
-      .page > table:first-of-type :is(th, td):first-child {
+      :scope > table:first-of-type :is(th, td):first-child {
         width: 120px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 150px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(3) {
-        width: 210px;
-      }
-      .page > table:last-of-type :is(th, td):first-child {
+      :scope > table:last-of-type :is(th, td):first-child {
         width: 130px;
       }
-      .box td:last-child {
-        white-space: nowrap;
+      td small {
+        display: block;
+        font-size: 13px;
+        color: var(--text-2);
+      }
+      /* Box border and padding (19px) + 261px = 280px: examples start under "Person". */
+      .box td:first-child {
+        width: 261px;
       }
     }</style><div class="page" data-sheet="8" data-lang="de" hidden>
       <h1><small></small>Przypadki – Fälle</h1>
@@ -4033,55 +4036,55 @@ b {
         Polnisch hat sieben Fälle: Das Nomen ändert seine Endung je nach Rolle im Satz.
       </p>
 
-      <h2>1. Überblick <span>· Frage, Gebrauch, Beispiel</span></h2>
+      <h2>1. Überblick <span>· Frage, Beispiele mit Person und Sache</span></h2>
       <table>
         <tr>
           <th>Fall</th>
           <th>Frage</th>
-          <th>Wann?</th>
-          <th>Beispiel</th>
+          <th>Person</th>
+          <th>Sache</th>
         </tr>
         <tr>
-          <td>Mianownik</td>
+          <td>Mianownik<small>Nominativ</small></td>
           <td><b>kto? co?</b></td>
-          <td>Nominativ: Subjekt, nach „to jest“</td>
           <td>To jest <b>Kasia</b>.</td>
+          <td>To jest <b>kawa</b>.</td>
         </tr>
         <tr>
-          <td>Dopełniacz</td>
+          <td>Dopełniacz<small>Genitiv</small></td>
           <td><b>kogo? czego?</b></td>
-          <td>Genitiv: „kein“, Menge, Besitz</td>
-          <td>Nie mam <b>kawy</b>.</td>
+          <td>Nie ma <b>Kasi</b>.</td>
+          <td>Nie ma <b>kawy</b>.</td>
         </tr>
         <tr>
-          <td>Celownik</td>
+          <td>Celownik<small>Dativ</small></td>
           <td><b>komu? czemu?</b></td>
-          <td>Dativ: wem? geben, helfen</td>
-          <td>Pomagam <b>bratu</b>.</td>
+          <td>Pomagam <b>Kasi</b>.</td>
+          <td>Dzięki <b>kawie</b> nie śpię.</td>
         </tr>
         <tr>
-          <td>Biernik</td>
+          <td>Biernik<small>Akkusativ</small></td>
           <td><b>kogo? co?</b></td>
-          <td>Akkusativ: wen? was?</td>
+          <td>Lubię <b>Kasię</b>.</td>
           <td>Lubię <b>kawę</b>.</td>
         </tr>
         <tr>
-          <td>Narzędnik</td>
+          <td>Narzędnik<small>Instrumental</small></td>
           <td><b>kim? czym?</b></td>
-          <td>Instrumental: mit, Beruf</td>
-          <td>Jestem <b>lekarzem</b>.</td>
+          <td>Jestem z <b>Kasią</b>.</td>
+          <td>Siedzę z <b>kawą</b>.</td>
         </tr>
         <tr>
-          <td>Miejscownik</td>
+          <td>Miejscownik<small>Lokativ</small></td>
           <td><b>o kim? o czym?</b></td>
-          <td>Lokativ: nur nach Präpositionen</td>
-          <td>Jestem w <b>domu</b>.</td>
+          <td>Myślę o <b>Kasi</b>.</td>
+          <td>Myślę o <b>kawie</b>.</td>
         </tr>
         <tr>
-          <td>Wołacz</td>
+          <td>Wołacz<small>Vokativ</small></td>
           <td>–</td>
-          <td>Vokativ: Anrede</td>
-          <td>Cześć, <b>Kasiu</b>! · <b>Mamo</b>!</td>
+          <td>Cześć, <b>Kasiu</b>!</td>
+          <td>–</td>
         </tr>
       </table>
 
@@ -4092,25 +4095,25 @@ b {
           <th>Präpositionen</th>
         </tr>
         <tr>
-          <td>+ Genitiv</td>
+          <td>+ Dopełniacz</td>
           <td>
             <b>do</b> zu, nach · <b>z</b> aus, von · <b>od</b> von, seit · <b>bez</b> ohne ·
             <b>dla</b> für · <b>u</b> bei
           </td>
         </tr>
         <tr>
-          <td>+ Akkusativ</td>
+          <td>+ Biernik</td>
           <td><b>na</b> wohin? · <b>przez</b> durch · <b>za</b> für (dziękuję za …)</td>
         </tr>
         <tr>
-          <td>+ Instrumental</td>
+          <td>+ Narzędnik</td>
           <td>
-            <b>z</b> mit · wo?: <b>przed</b> vor · <b>za</b> hinter · <b>nad</b> über ·
-            <b>pod</b> unter · <b>między</b> zwischen
+            <b>z</b> mit · <b>przed</b> vor · <b>za</b> hinter · <b>nad</b> über · <b>pod</b> unter
+            · <b>między</b> zwischen
           </td>
         </tr>
         <tr>
-          <td>+ Lokativ</td>
+          <td>+ Miejscownik</td>
           <td>
             <b>w</b> in · <b>na</b> auf, an · <b>o</b> über (sprechen über) · <b>przy</b> bei, an ·
             <b>po</b> nach (zeitlich)
@@ -4122,35 +4125,50 @@ b {
         <h3>Merke: Gleiche Präposition, anderer Fall</h3>
         <table>
           <tr>
-            <td><b>z</b> + Genitiv = aus · <b>z</b> + Instrumental = mit</td>
-            <td>Jestem z Polski. · Idę z Kasią.</td>
+            <td><b>z</b> + Dopełniacz = aus</td>
+            <td>Jestem z Polski.</td>
           </tr>
           <tr>
-            <td><b>na</b> + Lokativ = wo? · <b>na</b> + Akkusativ = wohin?</td>
-            <td>Jestem na poczcie. · Idę na pocztę.</td>
+            <td><b>z</b> + Narzędnik = mit</td>
+            <td>Idę z Kasią.</td>
           </tr>
           <tr>
-            <td><b>w</b> + Lokativ = wo? · wohin? meist <b>do</b> + Genitiv</td>
-            <td>Jestem w domu. · Idę do domu.</td>
+            <td><b>na</b> + Miejscownik = wo?</td>
+            <td>Jestem na poczcie.</td>
+          </tr>
+          <tr>
+            <td><b>na</b> + Biernik = wohin?</td>
+            <td>Idę na pocztę.</td>
+          </tr>
+          <tr>
+            <td><b>za</b> + Biernik = für</td>
+            <td>Dziękuję za prezent.</td>
+          </tr>
+          <tr>
+            <td><b>za</b> + Narzędnik = hinter</td>
+            <td>Stoję za Kasią.</td>
           </tr>
         </table>
       </div>
     </div>
 <style>@scope ([data-sheet="8"][data-lang="en"]) {
-      .page > table:first-of-type :is(th, td):first-child {
+      :scope > table:first-of-type :is(th, td):first-child {
         width: 120px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 150px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(3) {
-        width: 210px;
-      }
-      .page > table:last-of-type :is(th, td):first-child {
+      :scope > table:last-of-type :is(th, td):first-child {
         width: 130px;
       }
-      .box td:last-child {
-        white-space: nowrap;
+      td small {
+        display: block;
+        font-size: 13px;
+        color: var(--text-2);
+      }
+      /* Box border and padding (19px) + 261px = 280px: examples start under "Person". */
+      .box td:first-child {
+        width: 261px;
       }
     }</style><div class="page" data-sheet="8" data-lang="en" hidden>
       <h1><small></small>Przypadki – Cases</h1>
@@ -4158,55 +4176,55 @@ b {
         Polish has seven cases: a noun changes its ending for its role in the sentence.
       </p>
 
-      <h2>1. Overview <span>· question, use, example</span></h2>
+      <h2>1. Overview <span>· question, examples with a person and a thing</span></h2>
       <table>
         <tr>
           <th>Case</th>
           <th>Question</th>
-          <th>When?</th>
-          <th>Example</th>
+          <th>Person</th>
+          <th>Thing</th>
         </tr>
         <tr>
-          <td>Mianownik</td>
+          <td>Mianownik<small>Nominative</small></td>
           <td><b>kto? co?</b></td>
-          <td>nominative: subject, after “to jest”</td>
           <td>To jest <b>Kasia</b>.</td>
+          <td>To jest <b>kawa</b>.</td>
         </tr>
         <tr>
-          <td>Dopełniacz</td>
+          <td>Dopełniacz<small>Genitive</small></td>
           <td><b>kogo? czego?</b></td>
-          <td>genitive: “no”, amounts, “of”</td>
-          <td>Nie mam <b>kawy</b>.</td>
+          <td>Nie ma <b>Kasi</b>.</td>
+          <td>Nie ma <b>kawy</b>.</td>
         </tr>
         <tr>
-          <td>Celownik</td>
+          <td>Celownik<small>Dative</small></td>
           <td><b>komu? czemu?</b></td>
-          <td>dative: to whom? give, help</td>
-          <td>Pomagam <b>bratu</b>.</td>
+          <td>Pomagam <b>Kasi</b>.</td>
+          <td>Dzięki <b>kawie</b> nie śpię.</td>
         </tr>
         <tr>
-          <td>Biernik</td>
+          <td>Biernik<small>Accusative</small></td>
           <td><b>kogo? co?</b></td>
-          <td>accusative: object</td>
+          <td>Lubię <b>Kasię</b>.</td>
           <td>Lubię <b>kawę</b>.</td>
         </tr>
         <tr>
-          <td>Narzędnik</td>
+          <td>Narzędnik<small>Instrumental</small></td>
           <td><b>kim? czym?</b></td>
-          <td>instrumental: with, job</td>
-          <td>Jestem <b>lekarzem</b>.</td>
+          <td>Jestem z <b>Kasią</b>.</td>
+          <td>Siedzę z <b>kawą</b>.</td>
         </tr>
         <tr>
-          <td>Miejscownik</td>
+          <td>Miejscownik<small>Locative</small></td>
           <td><b>o kim? o czym?</b></td>
-          <td>locative: only after prepositions</td>
-          <td>Jestem w <b>domu</b>.</td>
+          <td>Myślę o <b>Kasi</b>.</td>
+          <td>Myślę o <b>kawie</b>.</td>
         </tr>
         <tr>
-          <td>Wołacz</td>
+          <td>Wołacz<small>Vocative</small></td>
           <td>–</td>
-          <td>vocative: addressing</td>
-          <td>Cześć, <b>Kasiu</b>! · <b>Mamo</b>!</td>
+          <td>Cześć, <b>Kasiu</b>!</td>
+          <td>–</td>
         </tr>
       </table>
 
@@ -4217,25 +4235,25 @@ b {
           <th>Prepositions</th>
         </tr>
         <tr>
-          <td>+ genitive</td>
+          <td>+ Dopełniacz</td>
           <td>
             <b>do</b> to · <b>z</b> from · <b>od</b> from, since · <b>bez</b> without ·
-            <b>dla</b> for · <b>u</b> at sb's
+            <b>dla</b> for · <b>u</b> at someone's
           </td>
         </tr>
         <tr>
-          <td>+ accusative</td>
+          <td>+ Biernik</td>
           <td><b>na</b> where to? · <b>przez</b> through · <b>za</b> for (dziękuję za …)</td>
         </tr>
         <tr>
-          <td>+ instrumental</td>
+          <td>+ Narzędnik</td>
           <td>
-            <b>z</b> with · where?: <b>przed</b> in front of · <b>za</b> behind · <b>nad</b> above ·
+            <b>z</b> with · <b>przed</b> in front of · <b>za</b> behind · <b>nad</b> above ·
             <b>pod</b> under · <b>między</b> between
           </td>
         </tr>
         <tr>
-          <td>+ locative</td>
+          <td>+ Miejscownik</td>
           <td>
             <b>w</b> in · <b>na</b> on, at · <b>o</b> about · <b>przy</b> by, next to ·
             <b>po</b> after (time)
@@ -4247,25 +4265,37 @@ b {
         <h3>Remember: same preposition, different case</h3>
         <table>
           <tr>
-            <td><b>z</b> + genitive = from · <b>z</b> + instrumental = with</td>
-            <td>Jestem z Polski. · Idę z Kasią.</td>
+            <td><b>z</b> + Dopełniacz = from</td>
+            <td>Jestem z Polski.</td>
           </tr>
           <tr>
-            <td><b>na</b> + locative = where? · <b>na</b> + accusative = where to?</td>
-            <td>Jestem na poczcie. · Idę na pocztę.</td>
+            <td><b>z</b> + Narzędnik = with</td>
+            <td>Idę z Kasią.</td>
           </tr>
           <tr>
-            <td><b>w</b> + locative = where? · where to? mostly <b>do</b> + genitive</td>
-            <td>Jestem w domu. · Idę do domu.</td>
+            <td><b>na</b> + Miejscownik = where?</td>
+            <td>Jestem na poczcie.</td>
+          </tr>
+          <tr>
+            <td><b>na</b> + Biernik = where to?</td>
+            <td>Idę na pocztę.</td>
+          </tr>
+          <tr>
+            <td><b>za</b> + Biernik = for</td>
+            <td>Dziękuję za prezent.</td>
+          </tr>
+          <tr>
+            <td><b>za</b> + Narzędnik = behind</td>
+            <td>Stoję za Kasią.</td>
           </tr>
         </table>
       </div>
     </div>
 <style>@scope ([data-sheet="9"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 210px;
       }
       .three :is(th, td):nth-child(2) {
@@ -4412,10 +4442,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="9"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 210px;
       }
       .three :is(th, td):nth-child(2) {
@@ -4562,10 +4592,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="10"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 210px;
       }
     }</style><div class="page" data-sheet="10" data-lang="de" hidden>
@@ -4611,10 +4641,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="10"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 210px;
       }
     }</style><div class="page" data-sheet="10" data-lang="en" hidden>
@@ -4662,10 +4692,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="11"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 190px;
       }
     }</style><div class="page" data-sheet="11" data-lang="de" hidden>
@@ -4783,10 +4813,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="11"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 190px;
       }
     }</style><div class="page" data-sheet="11" data-lang="en" hidden>
@@ -4903,10 +4933,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="12"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 230px;
       }
       .three :is(th, td):nth-child(2) {
@@ -5044,10 +5074,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="12"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 230px;
       }
       .three :is(th, td):nth-child(2) {
@@ -5185,10 +5215,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="13"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 190px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 210px;
       }
       .three :is(th, td):nth-child(2) {
@@ -5320,10 +5350,10 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="13"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 190px;
       }
-      .page > table:first-of-type :is(th, td):nth-child(2) {
+      :scope > table:first-of-type :is(th, td):nth-child(2) {
         width: 210px;
       }
       .three :is(th, td):nth-child(2) {
@@ -5455,7 +5485,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="14"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 110px;
       }
     }</style><div class="page" data-sheet="14" data-lang="de" hidden>
@@ -5608,7 +5638,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="14"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 110px;
       }
     }</style><div class="page" data-sheet="14" data-lang="en" hidden>
@@ -5762,7 +5792,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="15"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 120px;
       }
     }</style><div class="page" data-sheet="15" data-lang="de" hidden>
@@ -5927,7 +5957,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="15"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 120px;
       }
     }</style><div class="page" data-sheet="15" data-lang="en" hidden>
@@ -6440,10 +6470,10 @@ b {
       .months p {
         grid-template-columns: 1fr 1.1fr 1fr;
       }
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 90px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 320px;
       }
     }</style><div class="page" data-sheet="17" data-lang="de" hidden>
@@ -6595,10 +6625,10 @@ b {
       .months p {
         grid-template-columns: 1fr 1.1fr 1fr;
       }
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 90px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 320px;
       }
     }</style><div class="page" data-sheet="17" data-lang="en" hidden>
@@ -6744,7 +6774,7 @@ b {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
       }
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 110px;
       }
     }</style><div class="page" data-sheet="18" data-lang="de" hidden>
@@ -6872,7 +6902,7 @@ b {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
       }
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 110px;
       }
     }</style><div class="page" data-sheet="18" data-lang="en" hidden>
@@ -6997,7 +7027,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="19"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
     }</style><div class="page" data-sheet="19" data-lang="de" hidden>
@@ -7145,7 +7175,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="19"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 200px;
       }
     }</style><div class="page" data-sheet="19" data-lang="en" hidden>
@@ -7295,13 +7325,13 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="20"][data-lang="de"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 110px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 140px;
       }
-      .page > table :is(th, td):nth-child(3) {
+      :scope > table :is(th, td):nth-child(3) {
         width: 190px;
       }
     }</style><div class="page" data-sheet="20" data-lang="de" hidden>
@@ -7469,13 +7499,13 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="20"][data-lang="en"]) {
-      .page > table :is(th, td):first-child {
+      :scope > table :is(th, td):first-child {
         width: 110px;
       }
-      .page > table :is(th, td):nth-child(2) {
+      :scope > table :is(th, td):nth-child(2) {
         width: 140px;
       }
-      .page > table :is(th, td):nth-child(3) {
+      :scope > table :is(th, td):nth-child(3) {
         width: 190px;
       }
     }</style><div class="page" data-sheet="20" data-lang="en" hidden>
@@ -7641,7 +7671,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="21"][data-lang="de"]) {
-      .page > table:nth-of-type(2) td:first-child {
+      :scope > table:nth-of-type(2) td:first-child {
         width: 250px;
       }
     }</style><div class="page" data-sheet="21" data-lang="de" hidden>
@@ -7760,7 +7790,7 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="21"][data-lang="en"]) {
-      .page > table:nth-of-type(2) td:first-child {
+      :scope > table:nth-of-type(2) td:first-child {
         width: 250px;
       }
     }</style><div class="page" data-sheet="21" data-lang="en" hidden>

@@ -249,7 +249,10 @@ def fonts_css():
 
 
 def sheet(path):
-    """(title, body, own css) of a grammar sheet, its print colors in the css turned into the page's."""
+    """(title, body, own css) of a grammar sheet, its print colors in the css turned into the page's.
+
+    The css is put in an @scope whose root is the sheet's .page, so .page in it becomes :scope.
+    """
     html = path.read_text(encoding="utf-8")
     page = re.search(r'<div class="page">(.*)</div>\s*</body>', html, re.S)
     title = re.search(r"<h1>(.*?)</h1>", html, re.S)
@@ -257,6 +260,7 @@ def sheet(path):
         raise SystemExit(f'{path.relative_to(ROOT)}: no <div class="page"> or <h1>')
     style = re.search(r"<style>(.*?)</style>", html, re.S)
     css = re.sub(r"#(?:000|8c8c8c|bbb)\b", lambda m: PRINT_COLORS[m[0]], style[1]) if style else ""
+    css = re.sub(r"\.page\b", ":scope", css)
     return title[1], page[1], css
 
 
