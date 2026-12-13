@@ -6,17 +6,25 @@
     <link rel="stylesheet" href="style.css" />
     <style>
       .page > table :is(th, td):first-child {
-        width: 200px;
-      }
-      .page > table :is(th, td):nth-child(2) {
         width: 210px;
+      }
+      .page > table:first-of-type :is(th, td):nth-child(2) {
+        width: 210px;
+      }
+      .three :is(th, td):nth-child(2) {
+        width: 90px;
+      }
+      th small {
+        display: inline;
       }
     </style>
   </head>
   <body>
     <div class="page">
       <h1>Celownik – Dativ</h1>
-      <p class="sub">Frage: komu? czemu? · für die Person, der man etwas gibt, hilft oder dankt</p>
+      <p class="sub">
+        Frage: komu? czemu? – wem? · <span class="stem">Stamm</span> + <b lang="de">Endung</b>
+      </p>
 
       <h2>1. Kiedy? – Wann?</h2>
       <table>
@@ -40,6 +48,92 @@
           <td>Podoba <b>mi</b> się.</td>
           <td>Es gefällt mir.</td>
         </tr>
+        <tr>
+          <td>dzięki = dank</td>
+          <td>Dzięki <b>kawie</b> nie śpię.</td>
+          <td>Dank dem Kaffee schlafe ich nicht.</td>
+        </tr>
+      </table>
+
+      <h2>2. Liczba pojedyncza – Einzahl</h2>
+      <table class="three">
+        <tr>
+          <th>Nomen</th>
+          <th>Endung</th>
+          <th>Beispiele <small>· Nominativ → Dativ</small></th>
+        </tr>
+        <tr>
+          <td>männlich</td>
+          <td><b>-owi</b></td>
+          <td>
+            student → student<b>owi</b> · Robert → Robert<b>owi</b> · nauczyciel → nauczyciel<b
+              >owi</b
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>männlich: Ausnahmen</td>
+          <td><b>-u</b></td>
+          <td>brat → brat<b>u</b> · pan → pan<b>u</b> · kot → kot<b>u</b></td>
+        </tr>
+        <tr>
+          <td>Neutrum</td>
+          <td><b>-u</b></td>
+          <td>okn<b>o</b> → okn<b>u</b> · dzieck<b>o</b> → dzieck<b>u</b></td>
+        </tr>
+        <tr>
+          <td>weiblich</td>
+          <td><b>-e</b></td>
+          <td>
+            mam<b>a</b> → mam<b>ie</b> · Ann<b>a</b> → Ann<b>ie</b> · siostr<b>a</b> → sios<b
+              >trze</b
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>weiblich auf -ia, -ja · -ca</td>
+          <td><b>-i</b> · <b>-y</b></td>
+          <td>
+            Kasi<b>a</b> → Kas<b>i</b> · lekcj<b>a</b> → lekcj<b>i</b> · prac<b>a</b> → prac<b>y</b>
+          </td>
+        </tr>
+        <tr>
+          <td>männlich auf -a</td>
+          <td><b>-e</b></td>
+          <td>koleg<b>a</b> → kole<b>dze</b> · tat<b>a</b> → ta<b>cie</b></td>
+        </tr>
+      </table>
+
+      <h2>3. Liczba mnoga – Mehrzahl</h2>
+      <table class="three">
+        <tr>
+          <td>fast alle</td>
+          <td><b>-om</b></td>
+          <td>
+            studenci → student<b>om</b> · siostr<b>y</b> → siostr<b>om</b> · dzieci → dzieci<b
+              >om</b
+            >
+          </td>
+        </tr>
+      </table>
+
+      <h2>4. Przymiotniki – Adjektive</h2>
+      <table>
+        <tr>
+          <td>männlich · Neutrum</td>
+          <td><b>-emu</b>: dobr<b>emu</b> · moj<b>emu</b> · t<b>emu</b> przyjacielowi</td>
+        </tr>
+        <tr>
+          <td>weiblich</td>
+          <td><b>-ej</b>: dobr<b>ej</b> · moj<b>ej</b> · t<b>ej</b> przyjaciółce</td>
+        </tr>
+        <tr>
+          <td>Mehrzahl</td>
+          <td>
+            <b>-ym</b> / <b>-im</b>: dobr<b>ym</b> · polsk<b>im</b> · mo<b>im</b> · t<b>ym</b>
+            przyjaciołom
+          </td>
+        </tr>
       </table>
 
       <div class="box">
@@ -48,6 +142,14 @@
           <tr>
             <td>Kupuję <b>Annie</b> kwiaty.</td>
             <td>Ich kaufe Anna Blumen.</td>
+          </tr>
+          <tr>
+            <td>Pomagam <b>mojemu bratu</b>.</td>
+            <td>Ich helfe meinem Bruder.</td>
+          </tr>
+          <tr>
+            <td>Daję <b>dzieciom</b> prezenty.</td>
+            <td>Ich gebe den Kindern Geschenke.</td>
           </tr>
           <tr>
             <td>Jak <b>ci</b> na imię?</td>

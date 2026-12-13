@@ -6,10 +6,16 @@
     <link rel="stylesheet" href="../style.css" />
     <style>
       .page > table :is(th, td):first-child {
-        width: 200px;
-      }
-      .page > table :is(th, td):nth-child(2) {
         width: 210px;
+      }
+      .page > table:first-of-type :is(th, td):nth-child(2) {
+        width: 210px;
+      }
+      .three :is(th, td):nth-child(2) {
+        width: 90px;
+      }
+      th small {
+        display: inline;
       }
     </style>
   </head>
@@ -17,7 +23,7 @@
     <div class="page">
       <h1>Celownik – Dative</h1>
       <p class="sub">
-        Question: komu? czemu? · for the person you give something to, help or thank
+        Question: komu? czemu? – to whom? · <span class="stem">stem</span> + <b lang="en">ending</b>
       </p>
 
       <h2>1. Kiedy? – When?</h2>
@@ -42,6 +48,92 @@
           <td>Podoba <b>mi</b> się.</td>
           <td>I like it.</td>
         </tr>
+        <tr>
+          <td>dzięki = thanks to</td>
+          <td>Dzięki <b>kawie</b> nie śpię.</td>
+          <td>Thanks to the coffee, I'm awake.</td>
+        </tr>
+      </table>
+
+      <h2>2. Liczba pojedyncza – Singular</h2>
+      <table class="three">
+        <tr>
+          <th>Noun</th>
+          <th>Ending</th>
+          <th>Examples <small>· nominative → dative</small></th>
+        </tr>
+        <tr>
+          <td>masculine</td>
+          <td><b>-owi</b></td>
+          <td>
+            student → student<b>owi</b> · Robert → Robert<b>owi</b> · nauczyciel → nauczyciel<b
+              >owi</b
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>masculine: exceptions</td>
+          <td><b>-u</b></td>
+          <td>brat → brat<b>u</b> · pan → pan<b>u</b> · kot → kot<b>u</b></td>
+        </tr>
+        <tr>
+          <td>neuter</td>
+          <td><b>-u</b></td>
+          <td>okn<b>o</b> → okn<b>u</b> · dzieck<b>o</b> → dzieck<b>u</b></td>
+        </tr>
+        <tr>
+          <td>feminine</td>
+          <td><b>-e</b></td>
+          <td>
+            mam<b>a</b> → mam<b>ie</b> · Ann<b>a</b> → Ann<b>ie</b> · siostr<b>a</b> → sios<b
+              >trze</b
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>feminine in -ia, -ja · -ca</td>
+          <td><b>-i</b> · <b>-y</b></td>
+          <td>
+            Kasi<b>a</b> → Kas<b>i</b> · lekcj<b>a</b> → lekcj<b>i</b> · prac<b>a</b> → prac<b>y</b>
+          </td>
+        </tr>
+        <tr>
+          <td>masculine in -a</td>
+          <td><b>-e</b></td>
+          <td>koleg<b>a</b> → kole<b>dze</b> · tat<b>a</b> → ta<b>cie</b></td>
+        </tr>
+      </table>
+
+      <h2>3. Liczba mnoga – Plural</h2>
+      <table class="three">
+        <tr>
+          <td>almost all</td>
+          <td><b>-om</b></td>
+          <td>
+            studenci → student<b>om</b> · siostr<b>y</b> → siostr<b>om</b> · dzieci → dzieci<b
+              >om</b
+            >
+          </td>
+        </tr>
+      </table>
+
+      <h2>4. Przymiotniki – Adjectives</h2>
+      <table>
+        <tr>
+          <td>masculine · neuter</td>
+          <td><b>-emu</b>: dobr<b>emu</b> · moj<b>emu</b> · t<b>emu</b> przyjacielowi</td>
+        </tr>
+        <tr>
+          <td>feminine</td>
+          <td><b>-ej</b>: dobr<b>ej</b> · moj<b>ej</b> · t<b>ej</b> przyjaciółce</td>
+        </tr>
+        <tr>
+          <td>plural</td>
+          <td>
+            <b>-ym</b> / <b>-im</b>: dobr<b>ym</b> · polsk<b>im</b> · mo<b>im</b> · t<b>ym</b>
+            przyjaciołom
+          </td>
+        </tr>
       </table>
 
       <div class="box">
@@ -50,6 +142,14 @@
           <tr>
             <td>Kupuję <b>Annie</b> kwiaty.</td>
             <td>I'm buying Anna flowers.</td>
+          </tr>
+          <tr>
+            <td>Pomagam <b>mojemu bratu</b>.</td>
+            <td>I'm helping my brother.</td>
+          </tr>
+          <tr>
+            <td>Daję <b>dzieciom</b> prezenty.</td>
+            <td>I give the children presents.</td>
           </tr>
           <tr>
             <td>Jak <b>ci</b> na imię?</td>
