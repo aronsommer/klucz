@@ -1,7 +1,7 @@
 #!/bin/sh
 # Deletes the numbered PDFs in the given folder, renders every numbered sheet of the language (de: grammar/,
-# en: grammar/en/) to a PDF there, named after its number and <h1> (08.html, "Biernik – Akkusativ" ->
-# 08-biernik-akkusativ.pdf), checks that each is exactly one page and merges them in order into
+# en: grammar/en/) to a PDF there, named after its number and <h1> (11.html, "Biernik – Akkusativ" ->
+# 11-biernik-akkusativ.pdf), checks that each is exactly one page and merges them in order into
 # gramatyka-grammatik.pdf (de) or gramatyka-grammar.pdf (en) there. Exits non-zero on failure.
 case "$1" in
   de) sheets=.; all=gramatyka-grammatik.pdf ;;

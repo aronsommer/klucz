@@ -55,10 +55,10 @@ auf Englisch, übersetzt aus dem Polnischen, nicht aus dem Deutschen.
 ## Dateinamen und Reihenfolge
 
 `NN.html`: die Nummer ist die Lernreihenfolge, wie bei den Kapiteln. Auf der Grammatikseite ist sie
-auch die Adresse (`grammar.html#9`); wird ein Blatt eingeschoben, rücken die folgenden eine Nummer
+auch die Adresse (`grammar.html#11`); wird ein Blatt eingeschoben, rücken die folgenden eine Nummer
 weiter. Das PDF heißt nach Nummer und Titel, klein geschrieben, ohne Sonderzeichen (ą → a,
-ł → l, ä → ae, ß → ss …), Leerzeichen und Striche als `-`: `09.html` mit „Biernik – Akkusativ“
-→ `09-biernik-akkusativ.pdf`.
+ł → l, ä → ae, ß → ss …), Leerzeichen und Striche als `-`: `11.html` mit „Biernik – Akkusativ“
+→ `11-biernik-akkusativ.pdf`.
 
 | Nr. | Blatt                                        | Englisch               |
 | --- | -------------------------------------------- | ---------------------- |
@@ -70,18 +70,19 @@ weiter. Das PDF heißt nach Nummer und Titel, klein geschrieben, ohne Sonderzeic
 | 06  | Pytania i przeczenie – Fragen und Verneinung | Questions and Negation |
 | 07  | Liczebniki – Zahlen                          | Numbers                |
 | 08  | Przypadki – Fälle                            | Cases                  |
-| 09  | Biernik – Akkusativ                          | Accusative             |
-| 10  | Narzędnik – Instrumental                     | Instrumental           |
-| 11  | Miejscownik – Lokativ                        | Locative               |
-| 12  | Dopełniacz – Genitiv                         | Genitive               |
-| 13  | Zaimki osobowe – Personalpronomen            | Personal Pronouns      |
-| 14  | Mój, twój, ten – mein, dein, dieser          | my, your, this         |
-| 15  | Iść i jechać – gehen und fahren              | On Foot or by Vehicle  |
-| 16  | Czas – Uhrzeit, Tage, Monate                 | Time, Days, Months     |
-| 17  | Aspekt i przyszłość – Aspekt und Zukunft     | Aspect and Future      |
-| 18  | Tryb rozkazujący – Imperativ                 | Imperative             |
-| 19  | Stopniowanie – Steigerung                    | Comparison             |
-| 20  | Tryb przypuszczający – Konditional           | Conditional            |
+| 09  | Dopełniacz – Genitiv                         | Genitive               |
+| 10  | Celownik – Dativ                             | Dative                 |
+| 11  | Biernik – Akkusativ                          | Accusative             |
+| 12  | Narzędnik – Instrumental                     | Instrumental           |
+| 13  | Miejscownik – Lokativ                        | Locative               |
+| 14  | Zaimki osobowe – Personalpronomen            | Personal Pronouns      |
+| 15  | Mój, twój, ten – mein, dein, dieser          | my, your, this         |
+| 16  | Iść i jechać – gehen und fahren              | On Foot or by Vehicle  |
+| 17  | Czas – Uhrzeit, Tage, Monate                 | Time, Days, Months     |
+| 18  | Aspekt i przyszłość – Aspekt und Zukunft     | Aspect and Future      |
+| 19  | Tryb rozkazujący – Imperativ                 | Imperative             |
+| 20  | Stopniowanie – Steigerung                    | Comparison             |
+| 21  | Tryb przypuszczający – Konditional           | Conditional            |
 
 ## PDFs erzeugen
 
