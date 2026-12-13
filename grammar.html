@@ -4012,11 +4012,20 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="8"][data-lang="de"]) {
+      /* Narrow padding: four columns with translations fit side by side. */
+      :scope > table:first-of-type :is(th, td) {
+        padding-right: 6px;
+        padding-left: 6px;
+      }
       :scope > table:first-of-type :is(th, td):first-child {
-        width: 120px;
+        width: 115px;
+        padding-left: 10px;
       }
       :scope > table:first-of-type :is(th, td):nth-child(2) {
-        width: 150px;
+        width: 135px;
+      }
+      :scope > table:first-of-type :is(th, td):nth-child(3) {
+        width: 190px;
       }
       :scope > table:last-of-type :is(th, td):first-child {
         width: 130px;
@@ -4026,9 +4035,9 @@ b {
         font-size: 13px;
         color: var(--text-2);
       }
-      /* Box border and padding (19px) + 261px = 280px: examples start under "Person". */
+      /* Box border and padding (19px) + 237px = 256px: examples start under "Person". */
       .box td:first-child {
-        width: 261px;
+        width: 237px;
       }
     }</style><div class="page" data-sheet="8" data-lang="de" hidden>
       <h1><small></small>Przypadki – Fälle</h1>
@@ -4047,43 +4056,43 @@ b {
         <tr>
           <td>Mianownik<small>Nominativ</small></td>
           <td><b>kto? co?</b></td>
-          <td>To jest <b>Kasia</b>.</td>
-          <td>To jest <b>kawa</b>.</td>
+          <td>To jest <b>Kasia</b>.<small>Das ist Kasia.</small></td>
+          <td>To jest <b>kawa</b>.<small>Das ist Kaffee.</small></td>
         </tr>
         <tr>
           <td>Dopełniacz<small>Genitiv</small></td>
           <td><b>kogo? czego?</b></td>
-          <td>Nie ma <b>Kasi</b>.</td>
-          <td>Nie ma <b>kawy</b>.</td>
+          <td>Nie ma <b>Kasi</b>.<small>Kasia ist nicht da.</small></td>
+          <td>Nie ma <b>kawy</b>.<small>Es gibt keinen Kaffee.</small></td>
         </tr>
         <tr>
           <td>Celownik<small>Dativ</small></td>
           <td><b>komu? czemu?</b></td>
-          <td>Pomagam <b>Kasi</b>.</td>
-          <td>Dzięki <b>kawie</b> nie śpię.</td>
+          <td>Pomagam <b>Kasi</b>.<small>Ich helfe Kasia.</small></td>
+          <td>Dzięki <b>kawie</b> nie śpię.<small>Dank dem Kaffee schlafe ich nicht.</small></td>
         </tr>
         <tr>
           <td>Biernik<small>Akkusativ</small></td>
           <td><b>kogo? co?</b></td>
-          <td>Lubię <b>Kasię</b>.</td>
-          <td>Lubię <b>kawę</b>.</td>
+          <td>Lubię <b>Kasię</b>.<small>Ich mag Kasia.</small></td>
+          <td>Lubię <b>kawę</b>.<small>Ich mag Kaffee.</small></td>
         </tr>
         <tr>
           <td>Narzędnik<small>Instrumental</small></td>
           <td><b>kim? czym?</b></td>
-          <td>Jestem z <b>Kasią</b>.</td>
-          <td>Siedzę z <b>kawą</b>.</td>
+          <td>Jestem z <b>Kasią</b>.<small>Ich bin mit Kasia zusammen.</small></td>
+          <td>Siedzę z <b>kawą</b>.<small>Ich sitze bei einem Kaffee.</small></td>
         </tr>
         <tr>
           <td>Miejscownik<small>Lokativ</small></td>
           <td><b>o kim? o czym?</b></td>
-          <td>Myślę o <b>Kasi</b>.</td>
-          <td>Myślę o <b>kawie</b>.</td>
+          <td>Myślę o <b>Kasi</b>.<small>Ich denke an Kasia.</small></td>
+          <td>Myślę o <b>kawie</b>.<small>Ich denke an Kaffee.</small></td>
         </tr>
         <tr>
           <td>Wołacz<small>Vokativ</small></td>
           <td>–</td>
-          <td>Cześć, <b>Kasiu</b>!</td>
+          <td>Cześć, <b>Kasiu</b>!<small>Hallo, Kasia!</small></td>
           <td>–</td>
         </tr>
       </table>
@@ -4152,11 +4161,20 @@ b {
       </div>
     </div>
 <style>@scope ([data-sheet="8"][data-lang="en"]) {
+      /* Narrow padding: four columns with translations fit side by side. */
+      :scope > table:first-of-type :is(th, td) {
+        padding-right: 6px;
+        padding-left: 6px;
+      }
       :scope > table:first-of-type :is(th, td):first-child {
-        width: 120px;
+        width: 115px;
+        padding-left: 10px;
       }
       :scope > table:first-of-type :is(th, td):nth-child(2) {
-        width: 150px;
+        width: 135px;
+      }
+      :scope > table:first-of-type :is(th, td):nth-child(3) {
+        width: 190px;
       }
       :scope > table:last-of-type :is(th, td):first-child {
         width: 130px;
@@ -4166,9 +4184,9 @@ b {
         font-size: 13px;
         color: var(--text-2);
       }
-      /* Box border and padding (19px) + 261px = 280px: examples start under "Person". */
+      /* Box border and padding (19px) + 237px = 256px: examples start under "Person". */
       .box td:first-child {
-        width: 261px;
+        width: 237px;
       }
     }</style><div class="page" data-sheet="8" data-lang="en" hidden>
       <h1><small></small>Przypadki – Cases</h1>
@@ -4187,43 +4205,43 @@ b {
         <tr>
           <td>Mianownik<small>Nominative</small></td>
           <td><b>kto? co?</b></td>
-          <td>To jest <b>Kasia</b>.</td>
-          <td>To jest <b>kawa</b>.</td>
+          <td>To jest <b>Kasia</b>.<small>This is Kasia.</small></td>
+          <td>To jest <b>kawa</b>.<small>This is coffee.</small></td>
         </tr>
         <tr>
           <td>Dopełniacz<small>Genitive</small></td>
           <td><b>kogo? czego?</b></td>
-          <td>Nie ma <b>Kasi</b>.</td>
-          <td>Nie ma <b>kawy</b>.</td>
+          <td>Nie ma <b>Kasi</b>.<small>Kasia isn't here.</small></td>
+          <td>Nie ma <b>kawy</b>.<small>There's no coffee.</small></td>
         </tr>
         <tr>
           <td>Celownik<small>Dative</small></td>
           <td><b>komu? czemu?</b></td>
-          <td>Pomagam <b>Kasi</b>.</td>
-          <td>Dzięki <b>kawie</b> nie śpię.</td>
+          <td>Pomagam <b>Kasi</b>.<small>I help Kasia.</small></td>
+          <td>Dzięki <b>kawie</b> nie śpię.<small>Thanks to the coffee, I'm awake.</small></td>
         </tr>
         <tr>
           <td>Biernik<small>Accusative</small></td>
           <td><b>kogo? co?</b></td>
-          <td>Lubię <b>Kasię</b>.</td>
-          <td>Lubię <b>kawę</b>.</td>
+          <td>Lubię <b>Kasię</b>.<small>I like Kasia.</small></td>
+          <td>Lubię <b>kawę</b>.<small>I like coffee.</small></td>
         </tr>
         <tr>
           <td>Narzędnik<small>Instrumental</small></td>
           <td><b>kim? czym?</b></td>
-          <td>Jestem z <b>Kasią</b>.</td>
-          <td>Siedzę z <b>kawą</b>.</td>
+          <td>Jestem z <b>Kasią</b>.<small>I'm with Kasia.</small></td>
+          <td>Siedzę z <b>kawą</b>.<small>I'm sitting with a coffee.</small></td>
         </tr>
         <tr>
           <td>Miejscownik<small>Locative</small></td>
           <td><b>o kim? o czym?</b></td>
-          <td>Myślę o <b>Kasi</b>.</td>
-          <td>Myślę o <b>kawie</b>.</td>
+          <td>Myślę o <b>Kasi</b>.<small>I'm thinking about Kasia.</small></td>
+          <td>Myślę o <b>kawie</b>.<small>I'm thinking about coffee.</small></td>
         </tr>
         <tr>
           <td>Wołacz<small>Vocative</small></td>
           <td>–</td>
-          <td>Cześć, <b>Kasiu</b>!</td>
+          <td>Cześć, <b>Kasiu</b>!<small>Hi, Kasia!</small></td>
           <td>–</td>
         </tr>
       </table>

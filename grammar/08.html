@@ -5,11 +5,20 @@
     <title>Przypadki – Fälle</title>
     <link rel="stylesheet" href="style.css" />
     <style>
+      /* Narrow padding: four columns with translations fit side by side. */
+      .page > table:first-of-type :is(th, td) {
+        padding-right: 6px;
+        padding-left: 6px;
+      }
       .page > table:first-of-type :is(th, td):first-child {
-        width: 120px;
+        width: 115px;
+        padding-left: 10px;
       }
       .page > table:first-of-type :is(th, td):nth-child(2) {
-        width: 150px;
+        width: 135px;
+      }
+      .page > table:first-of-type :is(th, td):nth-child(3) {
+        width: 190px;
       }
       .page > table:last-of-type :is(th, td):first-child {
         width: 130px;
@@ -19,9 +28,9 @@
         font-size: 13px;
         color: #8c8c8c;
       }
-      /* Box border and padding (19px) + 261px = 280px: examples start under "Person". */
+      /* Box border and padding (19px) + 237px = 256px: examples start under "Person". */
       .box td:first-child {
-        width: 261px;
+        width: 237px;
       }
     </style>
   </head>
@@ -43,43 +52,43 @@
         <tr>
           <td>Mianownik<small>Nominativ</small></td>
           <td><b>kto? co?</b></td>
-          <td>To jest <b>Kasia</b>.</td>
-          <td>To jest <b>kawa</b>.</td>
+          <td>To jest <b>Kasia</b>.<small>Das ist Kasia.</small></td>
+          <td>To jest <b>kawa</b>.<small>Das ist Kaffee.</small></td>
         </tr>
         <tr>
           <td>Dopełniacz<small>Genitiv</small></td>
           <td><b>kogo? czego?</b></td>
-          <td>Nie ma <b>Kasi</b>.</td>
-          <td>Nie ma <b>kawy</b>.</td>
+          <td>Nie ma <b>Kasi</b>.<small>Kasia ist nicht da.</small></td>
+          <td>Nie ma <b>kawy</b>.<small>Es gibt keinen Kaffee.</small></td>
         </tr>
         <tr>
           <td>Celownik<small>Dativ</small></td>
           <td><b>komu? czemu?</b></td>
-          <td>Pomagam <b>Kasi</b>.</td>
-          <td>Dzięki <b>kawie</b> nie śpię.</td>
+          <td>Pomagam <b>Kasi</b>.<small>Ich helfe Kasia.</small></td>
+          <td>Dzięki <b>kawie</b> nie śpię.<small>Dank dem Kaffee schlafe ich nicht.</small></td>
         </tr>
         <tr>
           <td>Biernik<small>Akkusativ</small></td>
           <td><b>kogo? co?</b></td>
-          <td>Lubię <b>Kasię</b>.</td>
-          <td>Lubię <b>kawę</b>.</td>
+          <td>Lubię <b>Kasię</b>.<small>Ich mag Kasia.</small></td>
+          <td>Lubię <b>kawę</b>.<small>Ich mag Kaffee.</small></td>
         </tr>
         <tr>
           <td>Narzędnik<small>Instrumental</small></td>
           <td><b>kim? czym?</b></td>
-          <td>Jestem z <b>Kasią</b>.</td>
-          <td>Siedzę z <b>kawą</b>.</td>
+          <td>Jestem z <b>Kasią</b>.<small>Ich bin mit Kasia zusammen.</small></td>
+          <td>Siedzę z <b>kawą</b>.<small>Ich sitze bei einem Kaffee.</small></td>
         </tr>
         <tr>
           <td>Miejscownik<small>Lokativ</small></td>
           <td><b>o kim? o czym?</b></td>
-          <td>Myślę o <b>Kasi</b>.</td>
-          <td>Myślę o <b>kawie</b>.</td>
+          <td>Myślę o <b>Kasi</b>.<small>Ich denke an Kasia.</small></td>
+          <td>Myślę o <b>kawie</b>.<small>Ich denke an Kaffee.</small></td>
         </tr>
         <tr>
           <td>Wołacz<small>Vokativ</small></td>
           <td>–</td>
-          <td>Cześć, <b>Kasiu</b>!</td>
+          <td>Cześć, <b>Kasiu</b>!<small>Hallo, Kasia!</small></td>
           <td>–</td>
         </tr>
       </table>
